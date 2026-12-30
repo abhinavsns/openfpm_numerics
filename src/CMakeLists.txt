@@ -11,6 +11,7 @@ if (CUDA_ON_BACKEND STREQUAL "CUDA")
 	set(CUDA_SOURCES ${CUDA_SOURCES} DCPSE/DCPSE_op/tests/DCPSE_op_Solver_test.cu
 		DCPSE/DCPSE_op/tests/DCPSE_op_test_base_tests.cu
 		#DCPSE/DCPSE_op/tests/DCPSE_op_subset_test.cu
+		Matrix/nvfp4_gemm_unit_tests.cu
 		OdeIntegrators/tests/Odeintegrators_test_gpu.cu
 		DCPSE/DCPSE_op/tests/DCPSE_op_test_temporal.cu)
 endif()
@@ -127,8 +128,6 @@ else()
 		level_set/redistancing_Sussman/tests/narrowBand_unit_test.cpp
 		)
 
-	set_property(TARGET numerics PROPERTY CUDA_ARCHITECTURES OFF)
-
 endif()
 
 if (HIP_FOUND)
@@ -160,7 +159,7 @@ if(CUDA_FOUND)
 	if (TEST_COVERAGE)
 		target_compile_options(numerics PRIVATE $<$<COMPILE_LANGUAGE:CUDA>: -Xcompiler "-fprofile-arcs -ftest-coverage" >)
 	endif()
-	target_link_libraries(numerics -lcublas)
+	target_link_libraries(numerics CUDA::cublas CUDA::cublasLt)
 endif()
 
 if (ENABLE_ASAN)
@@ -248,6 +247,7 @@ if (NOT APPLE)
 endif ()
 
 install(FILES Matrix/SparseMatrix.hpp 
+	Matrix/nvfp4_gemm.hpp
 	Matrix/SparseMatrix_Eigen.hpp
 	Matrix/SparseMatrix_petsc.hpp
 	DESTINATION openfpm_numerics/include/Matrix
