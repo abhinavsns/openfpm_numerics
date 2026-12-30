@@ -11,7 +11,7 @@ if (CUDA_ON_BACKEND STREQUAL "CUDA")
 	set(CUDA_SOURCES ${CUDA_SOURCES} DCPSE/DCPSE_op/tests/DCPSE_op_Solver_test.cu
 		DCPSE/DCPSE_op/tests/DCPSE_op_test_base_tests.cu
 		#DCPSE/DCPSE_op/tests/DCPSE_op_subset_test.cu
-		Matrix/nvfp4_gemm_unit_tests.cu
+		Matrix/gemm_unit_tests.cu
 		OdeIntegrators/tests/Odeintegrators_test_gpu.cu
 		DCPSE/DCPSE_op/tests/DCPSE_op_test_temporal.cu)
 endif()
@@ -247,7 +247,8 @@ if (NOT APPLE)
 endif ()
 
 install(FILES Matrix/SparseMatrix.hpp 
-	Matrix/nvfp4_gemm.hpp
+	Matrix/gemm.hpp
+	Matrix/matrix_gpu.hpp
 	Matrix/SparseMatrix_Eigen.hpp
 	Matrix/SparseMatrix_petsc.hpp
 	DESTINATION openfpm_numerics/include/Matrix
